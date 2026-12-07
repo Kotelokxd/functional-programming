@@ -36,3 +36,6 @@ print(petrov_load_users([
     User("Анна", 25, "anna@example.com"),
     User("Иван", 30, "ivan@example.com")
 ]))
+
+
+# lab 3 зачтено 25117a8ab1951889e2eae7632cb42607f3aa562a70016e7a0634f9a2db6bb651
