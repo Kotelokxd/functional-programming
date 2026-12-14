@@ -32,3 +32,6 @@ greater_than = lambda threshold: lambda x: x > threshold
 print("Мебель:", filter_by("category")("furniture")(PRODUCTS))
 print("Электроника:", filter_by_category("electronics")(PRODUCTS))
 print("Уровень 3:", list(filter(greater_than(10), NUMBERS)))
+
+
+# lab 4 зачтено 99b7de8b9226fbbbd0415f32eedc61de484d56bd03e351694aaf12d8115e662b
