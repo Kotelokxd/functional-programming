@@ -20,8 +20,14 @@ GRADE_FORMAT = FORMAT("grade")("Оценка")
 
 
 # Уровень 2
-ABOVE = lambda field: lambda threshold: lambda students: filter(
-    lambda student: student[field] > threshold, students
+SELECT = lambda predicate: lambda items: reduce(
+    lambda selected, item: selected + (item,) * bool(predicate(item)),
+    items,
+    (),
+)
+
+ABOVE = lambda field: lambda threshold: SELECT(
+    lambda student: student[field] > threshold
 )
 
 ABOVE_FOUR = ABOVE("grade")(4.0)
@@ -39,7 +45,7 @@ ACCUMULATE = lambda field: lambda pair: lambda student: (
 
 MEAN = lambda total: lambda count: reduce(
     lambda _, n: total / n,
-    filter(bool, (count,)),
+    SELECT(bool)((count,)),
     None
 )
 
@@ -53,5 +59,5 @@ AVERAGE_AGE = AVERAGE("age")
 
 
 print("Уровень 1:", list(GRADE_FORMAT(STUDENTS)))
-print("Уровень 2:", tuple(ABOVE_FOUR(STUDENTS)))
+print("Уровень 2:", ABOVE_FOUR(STUDENTS))
 print("Уровень 3:", AVERAGE_AGE(ABOVE_FOUR(STUDENTS)))
