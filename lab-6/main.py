@@ -54,3 +54,4 @@ print("Уровень 1. Суммы заказов:", totals(ORDERS))
 print("Уровень 2. С доставкой:", with_delivery(1200))
 print("Уровень 3. Заказ №2:", find_order(ORDERS)(2))
 print("Уровень 3. Сумма заказа №99:", order_total(ORDERS)(99))
+
