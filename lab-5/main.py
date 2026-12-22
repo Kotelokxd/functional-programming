@@ -61,3 +61,4 @@ AVERAGE_AGE = AVERAGE("age")
 print("Уровень 1:", list(GRADE_FORMAT(STUDENTS)))
 print("Уровень 2:", ABOVE_FOUR(STUDENTS))
 print("Уровень 3:", AVERAGE_AGE(ABOVE_FOUR(STUDENTS)))
+
